@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : KACM Academy - Kawkab de Marrakech
+  Fichier      : dialog_add_entrainement.xml
+  Description  : Layout de la boîte de dialogue d'ajout d'entraînement/match
+  Responsable(s) :
+
+    - ZAINEB NEFZAOUI
+
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/etDialogTitre"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Titre de l'événement"
+        android:inputType="text"
+        android:background="@android:drawable/editbox_background"
+        android:paddingHorizontal="12dp"
+        android:textSize="14sp"
+        android:layout_marginBottom="10dp"
+        android:autofillHints="name" />
+
+    <EditText
+        android:id="@+id/etDialogCategorie"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Catégorie (ex: Équipe A, Juniors)"
+        android:inputType="text"
+        android:background="@android:drawable/editbox_background"
+        android:paddingHorizontal="12dp"
+        android:textSize="14sp"
+        android:layout_marginBottom="12dp"
+        android:autofillHints="name" />
+
+    <Button
+        android:id="@+id/btnDialogDate"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:backgroundTint="@color/kacm_red_dark"
+        android:textColor="@color/white"
+        android:text="Choisir la date"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnDialogTime"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:backgroundTint="@color/kacm_red_dark"
+        android:textColor="@color/white"
+        android:text="Choisir l'heure"
+        android:layout_marginBottom="12dp" />
+
+    <CheckBox
+        android:id="@+id/cbDialogUrgent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Marquer comme Urgent / Prioritaire"
+        android:textSize="14sp" />
+
+</LinearLayout>

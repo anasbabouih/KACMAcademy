@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : KACM Academy - Kawkab de Marrakech
+  Fichier      : strings.xml
+  Description  : Fichier de ressources contenant toutes les chaînes de caractères de l'application
+  Responsable(s) :
+    - ANAS BABOUIH
+    - WIAME AKOUBRI
+    - ZAINEB NEFZAOUI
+    - ISMAIL LAMRANI
+-->
+<resources>
+    <string name="app_name">KACM Academy</string>
+    <string name="club_full_name">Kawkab Athlétique Club de Marrakech</string>
+    <string name="title_login">Espace Authentification</string>
+    <string name="subtitle_login">Connexion des acteurs du club</string>
+    <string name="hint_username">Identifiant (ex: entraineur, admin)</string>
+    <string name="hint_password">Mot de passe</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="error_empty_fields">Veuillez remplir tous les champs.</string>
+    <string name="error_invalid_credentials">Identifiant ou mot de passe incorrect.</string>
+    <string name="success_login">Connexion réussie en tant que %1$s !</string>
+    <string name="welcome_message">Bienvenue à KACM Academy</string>
+    <string name="logged_in_user">Utilisateur : %1$s</string>
+    <string name="logged_in_role">Rôle : %1$s</string>
+    <string name="demo_accounts_info">Comptes démo : admin/admin123 • entraineur/123456 • medical/med123 • prospecteur/scout123 • joueur/joueur123</string>
+    <string name="btn_logout">Déconnexion</string>
+
+    <!-- Menu Options -->
+    <string name="action_refresh">Actualiser les données</string>
+    <string name="action_about">À propos du club</string>
+    <string name="action_settings">Paramètres</string>
+
+    <!-- Popup Menu -->
+    <string name="popup_details">Afficher les détails</string>
+    <string name="popup_edit">Modifier le joueur</string>
+    <string name="popup_delete">Supprimer le joueur</string>
+
+    <!-- Accueil / Dashboard -->
+    <string name="accueil_title">KACM Academy - Accueil</string>
+    <string name="accueil_subtitle">Tableau de Bord</string>
+    <string name="accueil_welcome">Bienvenue, %1$s</string>
+    <string name="accueil_role_badge">Rôle : %1$s • %2$s</string>
+    <string name="accueil_role_desc">Profil actif avec privilèges de gestion pour l\'académie du KACM.</string>
+    <string name="btn_nav_joueurs">Gestion des Effectifs &amp; Joueurs</string>
+    <string name="btn_nav_entrainements">Entraînements &amp; Matchs</string>
+    <string name="btn_nav_presences">Suivi des Présences &amp; Médical</string>
+    <string name="btn_nav_paiements">Suivi des Cotisations &amp; Paiements</string>
+    <string name="btn_nav_stats">Statistiques Globales (TableLayout)</string>
+    <string name="btn_gestion_comptes">Gestion des Comptes Utilisateurs</string>
+    <string name="dialog_msg_about_club">KACM Academy &#8211; Application officielle de gestion et formation du Kawkab Athlétique Club de Marrakech. Développée dans le cadre du module Développement Mobile (2026-2027).\n\nProfesseur : Oussahi Salma\nÉtudiants : Anas Babouih, Wiame Akoubri, Zaineb Nefzaoui, Ismail Lamrani.</string>
+
+    <!-- Gestion des Comptes -->
+    <string name="title_gestion_comptes">Gestion des Comptes</string>
+    <string name="subtitle_gestion_comptes">Administration des accès</string>
+    <string name="btn_creer_compte">+ Créer un Compte</string>
+    <string name="empty_comptes">Aucun compte enregistré.</string>
+    <string name="title_ajout_compte">Création d\'un Compte</string>
+    <string name="subtitle_ajout_compte">Nouveau profil d\'accès</string>
+    <string name="hint_username_compte">Nom d\'utilisateur (min 4 chars, sans espaces)</string>
+    <string name="hint_password_compte">Mot de passe (min 6 chars)</string>
+    <string name="hint_confirm_password">Confirmer le mot de passe</string>
+    <string name="label_role_compte">Rôle de l\'utilisateur :</string>
+    <string name="label_categorie_compte">Catégorie assignée :</string>
+    <string name="btn_save_compte">Enregistrer le Compte</string>
+
+    <string name="error_username_length">Le nom d\'utilisateur doit contenir au moins 4 caractères</string>
+    <string name="error_username_spaces">Le nom d\'utilisateur ne doit pas contenir d\'espaces</string>
+    <string name="error_username_exists">Ce nom d\'utilisateur existe déjà</string>
+    <string name="error_password_length">Le mot de passe doit contenir au moins 6 caractères</string>
+    <string name="error_password_match">Les mots de passe ne correspondent pas</string>
+    <string name="msg_compte_added">Compte créé avec succès !</string>
+    <string name="msg_compte_deleted">Compte supprimé avec succès !</string>
+    <string name="error_cannot_delete_admin">Impossible de supprimer le compte administrateur ou votre propre compte !</string>
+    <string name="error_admin_only">Accès refusé : Réservé exclusivement à l\'Administrateur.</string>
+
+    <!-- Joueurs & Ajout -->
+    <string name="title_joueurs">Gestion des Effectifs</string>
+    <string name="subtitle_joueurs">Effectif Officiel</string>
+    <string name="btn_add_joueur">+ Ajouter un Joueur</string>
+    <string name="empty_joueurs">Aucun joueur trouvé dans cette catégorie.</string>
+    <string name="hint_search_joueur">Rechercher un joueur (nom, poste)...</string>
+    <string name="title_ajout_joueur">Nouveau / Modification Joueur</string>
+    <string name="subtitle_ajout_joueur">Fiche d\'effectif</string>
+    <string name="hint_nom">Nom de famille</string>
+    <string name="hint_prenom">Prénom</string>
+    <string name="hint_age">Âge (10 - 45 ans)</string>
+    <string name="label_pied_fort">Pied Fort :</string>
+    <string name="rb_droit">Droitier</string>
+    <string name="rb_gauche">Gaucher</string>
+    <string name="cb_certificat">Certificat médical valide</string>
+    <string name="btn_save_compte_user">Enregistrer le Compte</string>
+    <string name="btn_save_joueur">Enregistrer le Joueur</string>
+
+    <!-- Entraînements -->
+    <string name="title_entrainements">Planning &amp; Séances</string>
+    <string name="subtitle_entrainements">Matchs &amp; Entraînements</string>
+    <string name="btn_add_entrainement">+ Planifier un Événement</string>
+    <string name="empty_entrainements">Aucun événement planifié.</string>
+
+    <!-- Presences & Medical -->
+    <string name="title_presences">Présences &amp; Suivi Médical</string>
+    <string name="subtitle_presences">Feuille de match &amp; Soins</string>
+    <string name="btn_validate_presences">Valider la Feuille de Présence</string>
+    <string name="title_medical_report">Rapport Staff Médical</string>
+    <string name="medical_restricted_msg">Accès restreint aux rôles techniques et médicaux. Vos données personnelles de santé sont protégées par la loi 09-08.</string>
+
+    <!-- Paiements -->
+    <string name="title_paiements">Cotisations &amp; Paiements</string>
+    <string name="subtitle_paiements">Suivi financier des joueurs</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_title_about">À propos de KACM Academy</string>
+    <string name="dialog_title_confirm">Confirmation requise</string>
+    <string name="dialog_msg_confirm">Voulez-vous vraiment exécuter cette opération sur l\'élément sélectionné ?</string>
+    <string name="dialog_msg_logout">Voulez-vous vraiment vous déconnecter de l\'application ?</string>
+    <string name="btn_confirm">Confirmer</string>
+    <string name="btn_cancel">Annuler</string>
+
+    <!-- Messages -->
+    <string name="msg_date_selected">Date sélectionnée : %1$d/%2$d/%3$d</string>
+    <string name="msg_time_selected">Heure sélectionnée : %1$02d:%2$02d</string>
+    <string name="msg_item_added">Élément ajouté avec succès !</string>
+    <string name="msg_item_deleted">Élément supprimé avec succès !</string>
+    <string name="msg_item_updated">Élément mis à jour avec succès !</string>
+</resources>

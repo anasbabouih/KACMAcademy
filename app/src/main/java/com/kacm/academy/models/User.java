@@ -1,0 +1,59 @@
+/*
+ * Projet       : KACM Academy - Kawkab de Marrakech
+ * Fichier      : User.java
+ * Description  : Modèle représentant un utilisateur authentifié
+ * Responsable(s) :
+ *   - ANAS BABOUIH
+ *   - WIAME AKOUBRI
+ *   - ZAINEB NEFZAOUI
+ *   - ISMAIL LAMRANI
+ */
+package com.kacm.academy.models;
+
+import java.io.Serializable;
+
+public class User implements Serializable {
+    private String username;
+    private String password;
+    private Role role;
+    private String category;
+
+    public User(String username, String password, Role role, String category) {
+        this.username = username;
+        this.password = password;
+        this.role = role;
+        this.category = category;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+}

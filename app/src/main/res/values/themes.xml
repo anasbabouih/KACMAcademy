@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.KACMAcademy" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/kacm_red</item>
+        <item name="colorPrimaryVariant">@color/kacm_red_dark</item>
+        <item name="colorSecondary">@color/kacm_gold</item>
+        <item name="android:statusBarColor">@color/kacm_red_dark</item>
+    </style>
+
+    <style name="Theme.KACMAcademy" parent="Base.Theme.KACMAcademy" />
+</resources>

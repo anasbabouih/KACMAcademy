@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet       : KACM Academy - Kawkab de Marrakech
+  Fichier      : colors.xml
+  Description  : Fichier de ressources des couleurs officielles du KACM
+  Responsable(s) :
+    - ANAS BABOUIH
+    - WIAME AKOUBRI
+    - ZAINEB NEFZAOUI
+    - ISMAIL LAMRANI
+-->
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Couleurs Officielles KACM -->
+    <color name="kacm_red">#D32F2F</color>
+    <color name="kacm_red_dark">#B71C1C</color>
+    <color name="kacm_red_light">#FF6659</color>
+    <color name="kacm_gold">#FFD700</color>
+
+    <color name="bg_light">#F8F9FA</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="error_red">#D32F2F</color>
+    <color name="success_green">#388E3C</color>
+</resources>
