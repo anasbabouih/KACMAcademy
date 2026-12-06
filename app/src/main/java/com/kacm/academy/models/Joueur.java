@@ -3,10 +3,7 @@
  * Fichier      : Joueur.java
  * Description  : Modèle représentant un joueur de l'académie
  * Responsable(s) :
- *   - ANAS BABOUIH
  *   - WIAME AKOUBRI
- *   - ZAINEB NEFZAOUI
- *   - ISMAIL LAMRANI
  */
 package com.kacm.academy.models;
 
@@ -22,8 +19,19 @@ public class Joueur implements Serializable {
     private int matchJoues;
     private int butsMarques;
     private String statusMedical;
+    private String piedFort;
+    private String email;
 
     public Joueur(String id, String nom, String prenom, String poste, int age, String categorie, int matchJoues, int butsMarques, String statusMedical) {
+        this(id, nom, prenom, poste, age, categorie, matchJoues, butsMarques, statusMedical, "Droitier");
+    }
+
+    public Joueur(String id, String nom, String prenom, String poste, int age, String categorie, int matchJoues, int butsMarques, String statusMedical, String piedFort) {
+        this(id, nom, prenom, poste, age, categorie, matchJoues, butsMarques, statusMedical, piedFort, null);
+    }
+
+    public Joueur(String id, String nom, String prenom, String poste, int age, String categorie,
+                  int matchJoues, int butsMarques, String statusMedical, String piedFort, String email) {
         this.id = id;
         this.nom = nom;
         this.prenom = prenom;
@@ -33,6 +41,8 @@ public class Joueur implements Serializable {
         this.matchJoues = matchJoues;
         this.butsMarques = butsMarques;
         this.statusMedical = statusMedical;
+        this.piedFort = piedFort != null && !piedFort.isEmpty() ? piedFort : "Droitier";
+        this.email = email;
     }
 
     public String getId() {
@@ -105,6 +115,22 @@ public class Joueur implements Serializable {
 
     public void setStatusMedical(String statusMedical) {
         this.statusMedical = statusMedical;
+    }
+
+    public String getPiedFort() {
+        return piedFort != null ? piedFort : "Droitier";
+    }
+
+    public void setPiedFort(String piedFort) {
+        this.piedFort = piedFort != null && !piedFort.isEmpty() ? piedFort : "Droitier";
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getFullName() {

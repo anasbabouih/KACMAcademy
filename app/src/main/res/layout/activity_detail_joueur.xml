@@ -2,9 +2,7 @@
 <!--
   Projet       : KACM Academy - Kawkab de Marrakech
   Fichier      : activity_detail_joueur.xml
-  Description  : Fiche détaillée d'un joueur sélectionné avec TableLayout
-  Responsable(s) :
-    - ISMAIL LAMRANI
+  Description  : Fiche détaillée moderne Material 3 d'un joueur sélectionné
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -13,105 +11,190 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/bg_light"
     tools:context=".DetailJoueurActivity">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="wrap_content"
         android:background="@color/kacm_red"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-        app:titleTextColor="@color/white"
-        app:subtitleTextColor="@color/kacm_gold" />
+        app:elevation="4dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            app:subtitleTextColor="@color/kacm_gold"
+            app:titleTextColor="@color/white" />
+    </com.google.android.material.appbar.AppBarLayout>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:padding="16dp">
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="16dp">
 
+            <!-- Hero Player Header -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/custom_card_background"
-                android:padding="16dp"
                 android:layout_marginBottom="16dp"
-                android:elevation="3dp">
+                android:background="@drawable/bg_hero_card"
+                android:elevation="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="20dp">
 
                 <TextView
-                    android:id="@+id/tvJoueurNomComplet"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:id="@+id/tvJoueurInitials"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_marginEnd="14dp"
+                    android:background="@drawable/bg_pill_gold"
+                    android:gravity="center"
+                    android:textColor="@color/kacm_red_dark"
                     android:textSize="20sp"
                     android:textStyle="bold"
-                    android:textColor="@color/kacm_red_dark"
-                    tools:text="Mehdi El Idrissi" />
+                    tools:text="ME" />
 
-                <TextView
-                    android:id="@+id/tvJoueurPosteCat"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="14sp"
-                    android:textColor="@color/text_secondary"
-                    android:layout_marginTop="4dp"
-                    tools:text="Attaquant • 19 ans • Équipe A" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvJoueurNomComplet"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        tools:text="Mehdi El Idrissi" />
+
+                    <TextView
+                        android:id="@+id/tvJoueurPosteCat"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/kacm_gold"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        tools:text="Attaquant • 22 ans • Équipe A" />
+                </LinearLayout>
             </LinearLayout>
 
-            <LinearLayout
+            <!-- Performance Table Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/KacmCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/custom_card_background"
-                android:padding="16dp"
-                android:layout_marginBottom="16dp"
-                android:elevation="3dp">
+                android:layout_marginBottom="18dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Statistiques de Performance"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/kacm_red"
-                    android:layout_marginBottom="12dp" />
-
-                <TableLayout
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:stretchColumns="0,1">
+                    android:orientation="vertical"
+                    android:padding="18dp">
 
-                    <TableRow android:paddingBottom="8dp">
-                        <TextView android:text="Matchs Joués" android:textStyle="bold" android:textColor="@color/text_primary" />
-                        <TextView android:id="@+id/tvValMatchs" android:text="18" android:textStyle="bold" android:gravity="end" android:textColor="@color/text_primary" />
-                    </TableRow>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="@string/header_stats_performance"
+                        android:textColor="@color/kacm_red"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
 
-                    <TableRow android:paddingBottom="8dp">
-                        <TextView android:text="Buts Marqués" android:textStyle="bold" android:textColor="@color/text_primary" />
-                        <TextView android:id="@+id/tvValButs" android:text="9" android:textStyle="bold" android:gravity="end" android:textColor="@color/kacm_red" />
-                    </TableRow>
+                    <TableLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:stretchColumns="0,1">
 
-                    <TableRow android:paddingBottom="8dp">
-                        <TextView android:text="Statut Médical" android:textStyle="bold" android:textColor="@color/text_primary" />
-                        <TextView android:id="@+id/tvValMedical" android:text="Apte" android:textStyle="bold" android:gravity="end" android:textColor="@color/success_green" />
-                    </TableRow>
-                </TableLayout>
-            </LinearLayout>
+                        <TableRow android:paddingVertical="10dp">
+                            <TextView
+                                android:text="@string/label_matchs_joues"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="14sp" />
+                            <TextView
+                                android:id="@+id/tvValMatchs"
+                                android:gravity="end"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                tools:text="22" />
+                        </TableRow>
 
-            <Button
+                        <View
+                            android:layout_height="1dp"
+                            android:background="@color/divider_subtle" />
+
+                        <TableRow android:paddingVertical="10dp">
+                            <TextView
+                                android:text="@string/label_buts_marques"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="14sp" />
+                            <TextView
+                                android:id="@+id/tvValButs"
+                                android:gravity="end"
+                                android:textColor="@color/kacm_red"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                tools:text="12" />
+                        </TableRow>
+
+                        <View
+                            android:layout_height="1dp"
+                            android:background="@color/divider_subtle" />
+
+                        <TableRow android:paddingVertical="10dp">
+                            <TextView
+                                android:text="@string/label_pied_fort_row"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="14sp" />
+                            <TextView
+                                android:id="@+id/tvValPiedFort"
+                                android:gravity="end"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                tools:text="Droitier" />
+                        </TableRow>
+
+                        <View
+                            android:layout_height="1dp"
+                            android:background="@color/divider_subtle" />
+
+                        <TableRow android:paddingVertical="10dp">
+                            <TextView
+                                android:text="@string/label_statut_medical_row"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="14sp" />
+                            <TextView
+                                android:id="@+id/tvValMedical"
+                                android:gravity="end"
+                                android:textColor="@color/success_green"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                tools:text="Apte" />
+                        </TableRow>
+                    </TableLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnBack"
+                style="@style/KacmPrimaryButton"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:backgroundTint="@color/kacm_red"
-                android:text="Retour"
-                android:textColor="@color/white"
-                android:textStyle="bold" />
+                android:text="@string/btn_player_actions"
+                android:textSize="15sp" />
 
         </LinearLayout>
     </ScrollView>

@@ -1,12 +1,9 @@
 /*
  * Projet       : KACM Academy - Kawkab de Marrakech
  * Fichier      : UserAdapter.java
- * Description  : Adaptateur personnalisé pour afficher la liste des comptes utilisateurs
+ * Description  : Adaptateur personnalisé avec ViewHolder et avatar initiales pour les comptes utilisateurs
  * Responsable(s) :
  *   - ANAS BABOUIH
- *   - WIAME AKOUBRI
- *   - ZAINEB NEFZAOUI
- *   - ISMAIL LAMRANI
  */
 package com.kacm.academy.adapters;
 
@@ -24,8 +21,23 @@ import com.kacm.academy.R;
 import com.kacm.academy.models.User;
 
 import java.util.List;
+import java.util.Locale;
 
 public class UserAdapter extends ArrayAdapter<User> {
+
+    private static class ViewHolder {
+        final TextView tvAvatar;
+        final TextView tvUsername;
+        final TextView tvCategory;
+        final TextView tvRoleBadge;
+
+        ViewHolder(View view) {
+            tvAvatar = view.findViewById(R.id.tvUserAvatar);
+            tvUsername = view.findViewById(R.id.tvUsername);
+            tvCategory = view.findViewById(R.id.tvUserCategory);
+            tvRoleBadge = view.findViewById(R.id.tvUserRoleBadge);
+        }
+    }
 
     public UserAdapter(@NonNull Context context, @NonNull List<User> users) {
         super(context, 0, users);
@@ -34,20 +46,25 @@ public class UserAdapter extends ArrayAdapter<User> {
     @NonNull
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+        ViewHolder holder;
         if (convertView == null) {
             convertView = LayoutInflater.from(getContext()).inflate(R.layout.item_user, parent, false);
+            holder = new ViewHolder(convertView);
+            convertView.setTag(holder);
+        } else {
+            holder = (ViewHolder) convertView.getTag();
         }
 
         User user = getItem(position);
-
-        TextView tvUsername = convertView.findViewById(R.id.tvUsername);
-        TextView tvCategory = convertView.findViewById(R.id.tvUserCategory);
-        TextView tvRoleBadge = convertView.findViewById(R.id.tvUserRoleBadge);
-
         if (user != null) {
-            tvUsername.setText(user.getUsername());
-            tvCategory.setText("Catégorie : " + user.getCategory());
-            tvRoleBadge.setText(user.getRole().getDisplayName());
+            String username = user.getUsername() != null ? user.getUsername() : "";
+            String initial = !username.isEmpty()
+                    ? String.valueOf(username.charAt(0)).toUpperCase(Locale.ROOT)
+                    : "U";
+            holder.tvAvatar.setText(initial);
+            holder.tvUsername.setText(username);
+            holder.tvCategory.setText(getContext().getString(R.string.user_category_format, user.getCategory()));
+            holder.tvRoleBadge.setText(user.getRole().getDisplayName());
         }
 
         return convertView;

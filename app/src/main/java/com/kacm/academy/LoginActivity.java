@@ -4,15 +4,13 @@
  * Description  : Interface d'authentification connectée au UserRepository et SessionManager
  * Responsable(s) :
  *   - ANAS BABOUIH
- *   - WIAME AKOUBRI
- *   - ZAINEB NEFZAOUI
- *   - ISMAIL LAMRANI
  */
 package com.kacm.academy;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -45,6 +43,13 @@ public class LoginActivity extends BaseActivity {
         tvErrorMessage = findViewById(R.id.tvErrorMessage);
 
         btnLogin.setOnClickListener(v -> handleLogin());
+        etPassword.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE || actionId == EditorInfo.IME_ACTION_GO) {
+                handleLogin();
+                return true;
+            }
+            return false;
+        });
     }
 
     private void handleLogin() {
@@ -62,7 +67,6 @@ public class LoginActivity extends BaseActivity {
         User user = UserRepository.getInstance().authenticate(username, password);
 
         if (user != null) {
-            // Stockage de la session active
             SessionManager.getInstance().setCurrentUser(user);
 
             Toast.makeText(this, getString(R.string.success_login, user.getRole().getDisplayName()), Toast.LENGTH_SHORT).show();

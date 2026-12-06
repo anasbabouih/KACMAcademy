@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kacm_red">#E53935</color>
+    <color name="kacm_red_dark">#B71C1C</color>
+    <color name="kacm_red_light">#5C2323</color>
+    <color name="kacm_red_surface">#2A181A</color>
+    <color name="kacm_gold">#FFD54F</color>
+    <color name="kacm_gold_dark">#FFB300</color>
+    <color name="kacm_gold_surface">#2B2412</color>
+
+    <color name="bg_light">#111316</color>
+    <color name="card_bg">#1C1F24</color>
+    <color name="surface_subtle">#252A31</color>
+    <color name="divider_subtle">#2F353E</color>
+    <color name="text_primary">#F1F3F5</color>
+    <color name="text_secondary">#A0A8B4</color>
+
+    <color name="error_red">#EF5350</color>
+    <color name="success_green">#66BB6A</color>
+    <color name="success_surface">#15291B</color>
+    <color name="warning_amber">#FFA726</color>
+    <color name="warning_surface">#2D1E10</color>
+</resources>

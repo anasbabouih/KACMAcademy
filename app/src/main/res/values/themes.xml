@@ -2,9 +2,15 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.KACMAcademy" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/kacm_red</item>
+        <item name="colorPrimaryDark">@color/kacm_red_dark</item>
         <item name="colorPrimaryVariant">@color/kacm_red_dark</item>
         <item name="colorSecondary">@color/kacm_gold</item>
-        <item name="android:statusBarColor">@color/kacm_red_dark</item>
+        <item name="colorSurface">@color/card_bg</item>
+        <item name="colorSurfaceVariant">@color/surface_subtle</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/divider_subtle</item>
+        <item name="android:windowBackground">@color/bg_light</item>
     </style>
 
     <style name="Theme.KACMAcademy" parent="Base.Theme.KACMAcademy" />

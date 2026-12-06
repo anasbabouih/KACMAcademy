@@ -20,11 +20,10 @@
     <string name="error_empty_fields">Veuillez remplir tous les champs.</string>
     <string name="error_invalid_credentials">Identifiant ou mot de passe incorrect.</string>
     <string name="success_login">Connexion réussie en tant que %1$s !</string>
-    <string name="welcome_message">Bienvenue à KACM Academy</string>
-    <string name="logged_in_user">Utilisateur : %1$s</string>
-    <string name="logged_in_role">Rôle : %1$s</string>
     <string name="demo_accounts_info">Comptes démo : admin/admin123 • entraineur/123456 • medical/med123 • prospecteur/scout123 • joueur/joueur123</string>
     <string name="btn_logout">Déconnexion</string>
+    <string name="error_session_expired">Session expirée. Veuillez vous reconnecter.</string>
+    <string name="error_access_denied">Accès refusé pour votre rôle.</string>
 
     <!-- Menu Options -->
     <string name="action_refresh">Actualiser les données</string>
@@ -42,84 +41,236 @@
     <string name="accueil_welcome">Bienvenue, %1$s</string>
     <string name="accueil_role_badge">Rôle : %1$s • %2$s</string>
     <string name="accueil_role_desc">Profil actif avec privilèges de gestion pour l\'académie du KACM.</string>
+    <string name="accueil_stats_title">Statistiques Clés de l\'Académie</string>
+    <string name="accueil_stats_summary">• Effectif total : %1$d joueurs actifs\n• Prochaines séances / matchs : %2$d programmés\n• Académie Kawkab de Marrakech (2026–2027)</string>
+    <string name="accueil_modules_title">Modules de l\'Académie</string>
     <string name="btn_nav_joueurs">Gestion des Effectifs &amp; Joueurs</string>
     <string name="btn_nav_entrainements">Entraînements &amp; Matchs</string>
     <string name="btn_nav_presences">Suivi des Présences &amp; Médical</string>
     <string name="btn_nav_paiements">Suivi des Cotisations &amp; Paiements</string>
     <string name="btn_nav_stats">Statistiques Globales (TableLayout)</string>
     <string name="btn_gestion_comptes">Gestion des Comptes Utilisateurs</string>
-    <string name="dialog_msg_about_club">KACM Academy &#8211; Application officielle de gestion et formation du Kawkab Athlétique Club de Marrakech. Développée dans le cadre du module Développement Mobile (2026-2027).\n\nProfesseur : Oussahi Salma\nÉtudiants : Anas Babouih, Wiame Akoubri, Zaineb Nefzaoui, Ismail Lamrani.</string>
+    <string name="toast_dashboard_refreshed">Tableau de bord actualisé</string>
+    <string name="toast_settings_info">Paramètres – Rôle actif : %1$s (%2$s)</string>
+    <string name="dialog_msg_about_club">KACM Academy &#8211; Application officielle de gestion et formation du Kawkab Athlétique Club de Marrakech. Développée dans le cadre du module Développement Mobile (2026&#8211;2027).\n\nProfesseur : Oussahi Salma\nÉtudiants : Anas Babouih, Wiame Akoubri, Zaineb Nefzaoui, Ismail Lamrani.</string>
 
     <!-- Gestion des Comptes -->
     <string name="title_gestion_comptes">Gestion des Comptes</string>
     <string name="subtitle_gestion_comptes">Administration des accès</string>
     <string name="btn_creer_compte">+ Créer un Compte</string>
+    <string name="label_liste_comptes">Liste des Comptes Actifs (Appui long pour supprimer)</string>
     <string name="empty_comptes">Aucun compte enregistré.</string>
+    <string name="user_category_format">Catégorie : %1$s</string>
+    <string name="dialog_msg_delete_compte">Voulez-vous vraiment supprimer le compte \"%1$s\" ?</string>
     <string name="title_ajout_compte">Création d\'un Compte</string>
     <string name="subtitle_ajout_compte">Nouveau profil d\'accès</string>
+    <string name="title_edit_compte">Modifier le compte</string>
+    <string name="subtitle_edit_compte">Mettre à jour l’accès ou lier un joueur</string>
+    <string name="header_nouveau_compte">Nouveau Compte Utilisateur</string>
     <string name="hint_username_compte">Nom d\'utilisateur (min 4 chars, sans espaces)</string>
     <string name="hint_password_compte">Mot de passe (min 6 chars)</string>
     <string name="hint_confirm_password">Confirmer le mot de passe</string>
     <string name="label_role_compte">Rôle de l\'utilisateur :</string>
     <string name="label_categorie_compte">Catégorie assignée :</string>
+    <string name="header_joueur_link">Profil du joueur lié</string>
+    <string name="hint_player_email">E-mail unique du joueur</string>
+    <string name="player_link_new">Aucun joueur correspondant : un profil d’effectif sera créé.</string>
+    <string name="player_link_existing">Joueur trouvé : ce compte sera lié à %1$s.</string>
+    <string name="error_player_email_required">Veuillez saisir l’e-mail du joueur</string>
+    <string name="error_player_email_invalid">Veuillez saisir une adresse e-mail valide</string>
+    <string name="error_player_email_exists">Cet e-mail est déjà utilisé par un autre joueur</string>
+    <string name="error_player_details_required">Saisissez le prénom, le nom et l’âge du nouveau joueur</string>
+    <string name="error_player_age_invalid">L’âge doit être compris entre 10 et 45 ans</string>
+    <string name="error_player_category_required">Choisissez une catégorie de joueur</string>
+    <string name="error_player_position_required">Choisissez le poste du joueur</string>
+    <string name="select_account_category">Choisir une catégorie</string>
+    <string name="select_player_position">Choisir un poste</string>
+    <string name="error_account_update">Impossible de mettre à jour le compte ou de lier ce joueur</string>
+    <string name="error_player_profile_unlinked">Aucun profil joueur n’est lié à ce compte. Contactez l’administrateur.</string>
+    <string name="btn_my_player_profile">Mon profil joueur</string>
+    <string name="error_no_players_for_payment">Ajoutez d’abord un joueur à l’effectif.</string>
+    <string name="payment_player_option">%1$s • %2$s</string>
     <string name="btn_save_compte">Enregistrer le Compte</string>
+    <string name="btn_update_compte">Mettre à jour le compte</string>
+    <string name="hint_password_optional">Nouveau mot de passe (facultatif)</string>
+    <string name="hint_confirm_password_optional">Confirmer le nouveau mot de passe</string>
 
+    <string name="error_username_required">Veuillez saisir un nom d\'utilisateur</string>
     <string name="error_username_length">Le nom d\'utilisateur doit contenir au moins 4 caractères</string>
     <string name="error_username_spaces">Le nom d\'utilisateur ne doit pas contenir d\'espaces</string>
     <string name="error_username_exists">Ce nom d\'utilisateur existe déjà</string>
+    <string name="error_password_required">Veuillez saisir un mot de passe</string>
     <string name="error_password_length">Le mot de passe doit contenir au moins 6 caractères</string>
     <string name="error_password_match">Les mots de passe ne correspondent pas</string>
     <string name="msg_compte_added">Compte créé avec succès !</string>
+    <string name="msg_compte_updated">Compte mis à jour avec succès.</string>
     <string name="msg_compte_deleted">Compte supprimé avec succès !</string>
     <string name="error_cannot_delete_admin">Impossible de supprimer le compte administrateur ou votre propre compte !</string>
-    <string name="error_admin_only">Accès refusé : Réservé exclusivement à l\'Administrateur.</string>
 
-    <!-- Joueurs & Ajout -->
+    <!-- Joueurs & Ajout & Détail -->
     <string name="title_joueurs">Gestion des Effectifs</string>
     <string name="subtitle_joueurs">Effectif Officiel</string>
     <string name="btn_add_joueur">+ Ajouter un Joueur</string>
-    <string name="empty_joueurs">Aucun joueur trouvé dans cette catégorie.</string>
-    <string name="hint_search_joueur">Rechercher un joueur (nom, poste)...</string>
+    <string name="label_filter_categorie">Filtrer par catégorie :</string>
+    <string name="empty_joueurs">Aucun joueur trouvé.</string>
+    <string name="hint_search_joueur">Rechercher un joueur (nom, poste)…</string>
+    <string name="joueur_details_format">Poste : %1$s • Âge : %2$d ans • Buts : %3$d</string>
     <string name="title_ajout_joueur">Nouveau / Modification Joueur</string>
     <string name="subtitle_ajout_joueur">Fiche d\'effectif</string>
+    <string name="header_info_joueur">Informations du Joueur</string>
     <string name="hint_nom">Nom de famille</string>
     <string name="hint_prenom">Prénom</string>
-    <string name="hint_age">Âge (10 - 45 ans)</string>
+    <string name="hint_age">Âge (10 &#8211; 45 ans)</string>
+    <string name="hint_matchs_joues">Matchs joués (ex: 0)</string>
+    <string name="hint_buts_marques">Buts marqués (ex: 0)</string>
+    <string name="label_poste_joueur">Poste du Joueur :</string>
+    <string name="label_categorie_joueur">Catégorie :</string>
     <string name="label_pied_fort">Pied Fort :</string>
     <string name="rb_droit">Droitier</string>
     <string name="rb_gauche">Gaucher</string>
+    <string name="label_statut_medical">Statut Médical :</string>
     <string name="cb_certificat">Certificat médical valide</string>
-    <string name="btn_save_compte_user">Enregistrer le Compte</string>
     <string name="btn_save_joueur">Enregistrer le Joueur</string>
+    <string name="btn_update_joueur">Modifier le Joueur</string>
+    <string name="error_nom_required">Veuillez saisir le nom</string>
+    <string name="error_prenom_required">Veuillez saisir le prénom</string>
+    <string name="error_age_required">Veuillez saisir l\'âge</string>
+    <string name="error_age_invalid">Âge invalide</string>
+    <string name="error_age_range">L\'âge doit être compris entre 10 et 45 ans</string>
+    <string name="error_stats_invalid">Valeur numérique positive requise</string>
+    <string name="dialog_title_player_action">Supprimer ou Modifier</string>
+    <string name="dialog_msg_player_action">Que souhaitez-vous faire pour %1$s ?</string>
+
+    <string name="title_detail_joueur">KACM Academy &#8211; Fiche Joueur</string>
+    <string name="subtitle_detail_joueur">Détails &amp; Performances</string>
+    <string name="header_stats_performance">Statistiques de Performance</string>
+    <string name="label_matchs_joues">Matchs Joués</string>
+    <string name="label_buts_marques">Buts Marqués</string>
+    <string name="label_statut_medical_row">Statut Médical</string>
+    <string name="label_pied_fort_row">Pied Fort</string>
+    <string name="btn_player_actions">Options &amp; Actions</string>
+    <string name="detail_joueur_subtitle_format">%1$s • %2$d ans • %3$s</string>
+    <string name="dialog_msg_delete_joueur">Voulez-vous vraiment supprimer %1$s de l\'effectif ?</string>
+    <string name="dialog_player_summary_format">Nom : %1$s\nPoste : %2$s\nÂge : %3$d ans\nCatégorie : %4$s\nPied fort : %5$s\nMatchs : %6$d • Buts : %7$d\nStatut médical : %8$s</string>
 
     <!-- Entraînements -->
     <string name="title_entrainements">Planning &amp; Séances</string>
     <string name="subtitle_entrainements">Matchs &amp; Entraînements</string>
     <string name="btn_add_entrainement">+ Planifier un Événement</string>
+    <string name="label_planning_list">Planning des Matchs &amp; Entraînements</string>
     <string name="empty_entrainements">Aucun événement planifié.</string>
+    <string name="badge_urgent">URGENT</string>
+    <string name="entrainement_datetime_format">%1$s à %2$s</string>
+    <string name="dialog_title_add_entrainement">Planifier un événement</string>
+    <string name="dialog_title_edit_entrainement">Modifier l\'événement</string>
+    <string name="dialog_title_delete_entrainement">Supprimer l\'événement</string>
+    <string name="dialog_msg_delete_entrainement">Voulez-vous vraiment supprimer \"%1$s\" ?</string>
+    <string name="hint_entrainement_titre">Titre de l\'événement</string>
+    <string name="label_entrainement_categorie">Catégorie concernée :</string>
+    <string name="btn_pick_date">Choisir la date</string>
+    <string name="btn_pick_time">Choisir l\'heure</string>
+    <string name="label_date_selected">Date : %1$s</string>
+    <string name="label_time_selected">Heure : %1$s</string>
+    <string name="cb_entrainement_urgent">Marquer comme Urgent / Prioritaire</string>
+    <string name="error_titre_required">Veuillez saisir un titre</string>
+    <string name="msg_entrainement_added">Événement planifié avec succès !</string>
+    <string name="msg_entrainement_updated">Événement mis à jour avec succès !</string>
+    <string name="msg_entrainement_deleted">Événement supprimé avec succès</string>
+    <string name="title_match_squad">Composition du match</string>
+    <string name="subtitle_match_squad">Titulaires et remplaçants</string>
+    <string name="btn_match_squad">Préparer une composition</string>
+    <string name="label_match_squad_match">Sélectionner un match :</string>
+    <string name="match_squad_match_label">%1$s • %2$s • %3$s</string>
+    <string name="empty_match_squad_matches">Aucun match accessible n’est planifié. Ajoutez d’abord un événement dont le titre contient « Match ».</string>
+    <string name="header_available_players">Joueurs disponibles</string>
+    <string name="hint_available_players">Sélectionnez des joueurs, puis ajoutez-les aux titulaires ou aux remplaçants.</string>
+    <string name="btn_add_starting_players">Ajouter aux titulaires</string>
+    <string name="btn_add_substitute_players">Ajouter aux remplaçants</string>
+    <string name="btn_remove_selected_players">Retirer la sélection</string>
+    <string name="btn_save_match_squad">Enregistrer la composition</string>
+    <string name="match_squad_starting_count">%1$d / %2$d titulaires</string>
+    <string name="match_squad_substitute_count">%1$d / %2$d remplaçants</string>
+    <string name="match_squad_starting_count_initial">0 / 11 titulaires</string>
+    <string name="match_squad_substitute_count_initial">0 / 5 remplaçants</string>
+    <string name="match_squad_player_label">%1$s • %2$s</string>
+    <string name="error_squad_player_already_assigned">Un joueur sélectionné figure déjà dans l’autre liste.</string>
+    <string name="error_squad_capacity">La liste dépasserait son maximum de joueurs.</string>
+    <string name="error_match_squad_counts">Il faut exactement %1$d titulaires et %2$d remplaçants pour enregistrer.</string>
+    <string name="error_match_squad_save">Composition invalide. Vérifiez le match et les joueurs sélectionnés.</string>
+    <string name="msg_match_squad_saved">Composition du match enregistrée.</string>
 
-    <!-- Presences & Medical -->
+    <!-- Présences & Médical -->
     <string name="title_presences">Présences &amp; Suivi Médical</string>
     <string name="subtitle_presences">Feuille de match &amp; Soins</string>
+    <string name="header_presences_card">Feuille de Présence &amp; Soins du Jour</string>
+    <string name="presences_counter_format">Présents : %1$d / %2$d</string>
     <string name="btn_validate_presences">Valider la Feuille de Présence</string>
-    <string name="title_medical_report">Rapport Staff Médical</string>
-    <string name="medical_restricted_msg">Accès restreint aux rôles techniques et médicaux. Vos données personnelles de santé sont protégées par la loi 09-08.</string>
+    <string name="medical_restricted_msg">Accès restreint aux rôles techniques et médicaux. Vos données personnelles de santé sont protégées par la loi 09&#8211;08.</string>
+    <string name="msg_presences_validated">Feuille enregistrée : %1$d joueurs présents.</string>
+    <string name="presence_item_format">%1$s (%2$s) &#8211; %3$s</string>
+    <string name="dialog_title_medical_status">Statut médical de %1$s</string>
+    <string name="msg_medical_updated">Statut médical mis à jour : %1$s</string>
+    <string name="hint_presences_long_press">Appui long sur un joueur pour mettre à jour son statut médical.</string>
 
     <!-- Paiements -->
     <string name="title_paiements">Cotisations &amp; Paiements</string>
     <string name="subtitle_paiements">Suivi financier des joueurs</string>
+    <string name="header_paiements">Suivi Financier des Cotisations</string>
+    <string name="paiements_summary_format">Encaissé : %1$d MAD • En attente : %2$d MAD</string>
+    <string name="btn_add_paiement">+ Enregistrer une Cotisation</string>
+    <string name="label_filter_paiement">Filtrer par statut :</string>
+    <string name="paiement_status_paid">Payée</string>
+    <string name="paiement_status_pending">En attente</string>
+    <string name="paiement_subtitle_format">%1$s • %2$s • %3$d MAD</string>
+    <string name="hint_paiement_tap">Appuyez sur une ligne pour changer le statut (Payée / En attente).</string>
+    <string name="empty_paiements">Aucune cotisation enregistrée.</string>
+    <string name="dialog_title_add_paiement">Nouvelle Cotisation</string>
+    <string name="hint_paiement_joueur">Nom complet du joueur</string>
+    <string name="hint_paiement_periode">Période (ex: Juin 2026)</string>
+    <string name="hint_paiement_montant">Montant en MAD (ex: 500)</string>
+    <string name="cb_paiement_paye">Cotisation déjà réglée</string>
+    <string name="error_paiement_fields">Veuillez renseigner le joueur et la période</string>
+    <string name="error_paiement_montant">Montant invalide</string>
+    <string name="msg_paiement_added">Cotisation ajoutée avec succès !</string>
+    <string name="msg_paiement_toggled">Statut mis à jour pour %1$s : %2$s</string>
+    <string name="msg_paiement_deleted">Cotisation supprimée</string>
+    <string name="dialog_msg_delete_paiement">Supprimer la cotisation de %1$s (%2$s) ?</string>
 
-    <!-- Dialogs -->
+    <!-- Statistiques Globales -->
+    <string name="title_stats">KACM Academy &#8211; Statistiques</string>
+    <string name="subtitle_stats">Rapport Global</string>
+    <string name="header_stats_official">Statistiques Officielles</string>
+    <string name="subtitle_stats_season">Saison 2026&#8211;2027 • Académie KACM</string>
+    <string name="header_stats_table">Tableau Récapitulatif (TableLayout)</string>
+    <string name="col_stat_indicator">Indicateur / Statistique</string>
+    <string name="col_stat_value">Valeur</string>
+    <string name="stat_total_joueurs">Effectif Total</string>
+    <string name="stat_equipe_a">Joueurs Équipe A</string>
+    <string name="stat_juniors">Joueurs Juniors</string>
+    <string name="stat_cadets">Joueurs Cadets</string>
+    <string name="stat_joueurs_aptes">Joueurs Aptes / Blessés</string>
+    <string name="stat_total_buts">Buts Cumulés (Effectif)</string>
+    <string name="stat_total_entrainements">Matchs / Séances (dont urgents)</string>
+    <string name="stat_cotisations_encaissees">Cotisations Encaissées</string>
+    <string name="stat_cotisations_attente">Cotisations en Attente</string>
+    <string name="stat_aptes_format">%1$d / %2$d</string>
+    <string name="stat_entrainements_format">%1$d (%2$d urgents)</string>
+    <string name="stat_mad_format">%1$d MAD</string>
+    <string name="btn_back_dashboard">Retour au Tableau de Bord</string>
+
+    <!-- Dialogs & Actions communes -->
     <string name="dialog_title_about">À propos de KACM Academy</string>
     <string name="dialog_title_confirm">Confirmation requise</string>
-    <string name="dialog_msg_confirm">Voulez-vous vraiment exécuter cette opération sur l\'élément sélectionné ?</string>
     <string name="dialog_msg_logout">Voulez-vous vraiment vous déconnecter de l\'application ?</string>
     <string name="btn_confirm">Confirmer</string>
     <string name="btn_cancel">Annuler</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_add">Ajouter</string>
+    <string name="btn_save">Enregistrer</string>
+    <string name="btn_edit">Modifier</string>
+    <string name="btn_delete">Supprimer</string>
 
-    <!-- Messages -->
-    <string name="msg_date_selected">Date sélectionnée : %1$d/%2$d/%3$d</string>
-    <string name="msg_time_selected">Heure sélectionnée : %1$02d:%2$02d</string>
+    <!-- Messages génériques -->
     <string name="msg_item_added">Élément ajouté avec succès !</string>
     <string name="msg_item_deleted">Élément supprimé avec succès !</string>
     <string name="msg_item_updated">Élément mis à jour avec succès !</string>

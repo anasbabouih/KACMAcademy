@@ -2,7 +2,7 @@
 <!--
   Projet       : KACM Academy - Kawkab de Marrakech
   Fichier      : colors.xml
-  Description  : Fichier de ressources des couleurs officielles du KACM
+  Description  : Palette officielle KACM modernisée (Light Mode)
   Responsable(s) :
     - ANAS BABOUIH
     - WIAME AKOUBRI
@@ -10,19 +10,29 @@
     - ISMAIL LAMRANI
 -->
 <resources>
-    <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
     <!-- Couleurs Officielles KACM -->
-    <color name="kacm_red">#D32F2F</color>
-    <color name="kacm_red_dark">#B71C1C</color>
-    <color name="kacm_red_light">#FF6659</color>
-    <color name="kacm_gold">#FFD700</color>
+    <color name="kacm_red">#C62828</color>
+    <color name="kacm_red_dark">#8E0000</color>
+    <color name="kacm_red_light">#FFCDD2</color>
+    <color name="kacm_red_surface">#FFF5F5</color>
+    <color name="kacm_gold">#F5B800</color>
+    <color name="kacm_gold_dark">#C79100</color>
+    <color name="kacm_gold_surface">#FFF8E1</color>
 
-    <color name="bg_light">#F8F9FA</color>
+    <!-- Surfaces & Neutres -->
+    <color name="bg_light">#F4F6F9</color>
     <color name="card_bg">#FFFFFF</color>
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
-    <color name="error_red">#D32F2F</color>
-    <color name="success_green">#388E3C</color>
+    <color name="surface_subtle">#EEF1F5</color>
+    <color name="divider_subtle">#E2E6EC</color>
+    <color name="text_primary">#1A1C1E</color>
+    <color name="text_secondary">#5F6672</color>
+
+    <!-- Statuts -->
+    <color name="error_red">#C62828</color>
+    <color name="success_green">#1E7E34</color>
+    <color name="success_surface">#E8F5E9</color>
+    <color name="warning_amber">#E65100</color>
+    <color name="warning_surface">#FFF3E0</color>
 </resources>

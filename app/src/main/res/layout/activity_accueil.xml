@@ -2,10 +2,7 @@
 <!--
   Projet       : KACM Academy - Kawkab de Marrakech
   Fichier      : activity_accueil.xml
-  Description  : Tableau de bord principal orienté rôle avec bouton Administration des comptes (Admin uniquement)
-  Responsable(s) :
-    - ANAS BABOUIH
-
+  Description  : Tableau de bord principal moderne Material 3 orienté rôle
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -14,183 +11,220 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/bg_light"
     tools:context=".AccueilActivity">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="wrap_content"
         android:background="@color/kacm_red"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-        app:titleTextColor="@color/white"
-        app:subtitleTextColor="@color/kacm_gold" />
+        app:elevation="4dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            app:subtitleTextColor="@color/kacm_gold"
+            app:titleTextColor="@color/white" />
+    </com.google.android.material.appbar.AppBarLayout>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:padding="16dp">
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <!-- Carte Info Utilisateur & Rôle -->
+            <!-- Hero User Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/custom_card_background"
-                android:padding="16dp"
                 android:layout_marginBottom="16dp"
-                android:elevation="3dp">
+                android:background="@drawable/bg_hero_card"
+                android:elevation="4dp"
+                android:orientation="horizontal"
+                android:padding="18dp">
 
-                <TextView
-                    android:id="@+id/tvWelcomeUser"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    tools:text="Bienvenue, Entraîneur" />
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="14dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/ic_kacm_logo" />
 
-                <TextView
-                    android:id="@+id/tvRoleBadge"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:textColor="@color/kacm_red_dark"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    tools:text="Rôle : Entraîneur • Équipe A" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvRoleDescription"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp"
-                    tools:text="Profil actif avec privilèges de gestion." />
+                    <TextView
+                        android:id="@+id/tvWelcomeUser"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        tools:text="Bienvenue, Entraîneur" />
+
+                    <TextView
+                        android:id="@+id/tvRoleBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_pill_gold"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="@color/kacm_red_dark"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        tools:text="Rôle : Entraîneur • Équipe A" />
+
+                    <TextView
+                        android:id="@+id/tvRoleDescription"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="#E6FFFFFF"
+                        android:textSize="12sp"
+                        tools:text="Profil actif avec privilèges de gestion." />
+                </LinearLayout>
             </LinearLayout>
 
-            <!-- Carte Statistiques Live (F2) -->
-            <LinearLayout
+            <!-- Live Stats Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/KacmCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/custom_card_background"
-                android:padding="16dp"
-                android:layout_marginBottom="16dp"
-                android:elevation="3dp">
+                android:layout_marginBottom="16dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Statistiques Clés de l'Académie"
-                    android:textColor="@color/kacm_red"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <TextView
-                    android:id="@+id/tvStatsSummary"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp"
-                    tools:text="• Effectif total : 20 joueurs\n• Événements : 4 programmés" />
-            </LinearLayout>
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-            <!-- Actions Métier / Modules -->
-            <LinearLayout
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="@string/accueil_stats_title"
+                        android:textColor="@color/kacm_red"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvStatsSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="4dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        tools:text="• Effectif total : 19 joueurs actifs\n• Prochaines séances / matchs : 4 programmés" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Modules Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/KacmCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/custom_card_background"
-                android:padding="16dp"
-                android:layout_marginBottom="16dp"
-                android:elevation="3dp">
+                android:layout_marginBottom="16dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Modules de l'Académie"
-                    android:textColor="@color/kacm_red"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="12dp" />
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                <!-- Bouton Gestion des Comptes (Visible uniquement si Admin) -->
-                <Button
-                    android:id="@+id/btnGestionComptes"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="@string/btn_gestion_comptes"
-                    android:backgroundTint="@color/kacm_gold"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp"
-                    android:visibility="gone" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:text="@string/accueil_modules_title"
+                        android:textColor="@color/kacm_red"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
 
-                <Button
-                    android:id="@+id/btnNavJoueurs"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="@string/btn_nav_joueurs"
-                    android:backgroundTint="@color/kacm_red"
-                    android:textColor="@color/white"
-                    android:layout_marginBottom="8dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnGestionComptes"
+                        style="@style/KacmDashboardTile"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/btn_gestion_comptes"
+                        android:textColor="@color/kacm_red_dark"
+                        android:visibility="gone"
+                        app:backgroundTint="@color/kacm_gold_surface"
+                        app:icon="@drawable/ic_admin"
+                        app:iconTint="@color/kacm_gold_dark"
+                        app:strokeColor="@color/kacm_gold"
+                        app:strokeWidth="1dp"
+                        tools:visibility="visible" />
 
-                <Button
-                    android:id="@+id/btnNavEntrainements"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="@string/btn_nav_entrainements"
-                    android:backgroundTint="@color/kacm_red_dark"
-                    android:textColor="@color/white"
-                    android:layout_marginBottom="8dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNavJoueurs"
+                        style="@style/KacmDashboardTile"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/btn_nav_joueurs"
+                        app:icon="@drawable/ic_group" />
 
-                <Button
-                    android:id="@+id/btnNavPresences"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="@string/btn_nav_presences"
-                    android:backgroundTint="@color/kacm_gold"
-                    android:textColor="@color/black"
-                    android:layout_marginBottom="8dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNavEntrainements"
+                        style="@style/KacmDashboardTile"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/btn_nav_entrainements"
+                        app:icon="@drawable/ic_calendar" />
 
-                <Button
-                    android:id="@+id/btnNavPaiements"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="@string/btn_nav_paiements"
-                    android:backgroundTint="@color/success_green"
-                    android:textColor="@color/white"
-                    android:layout_marginBottom="8dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNavPresences"
+                        style="@style/KacmDashboardTile"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/btn_nav_presences"
+                        app:icon="@drawable/ic_medical" />
 
-                <Button
-                    android:id="@+id/btnNavStats"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="@string/btn_nav_stats"
-                    android:backgroundTint="@color/text_secondary"
-                    android:textColor="@color/white" />
-            </LinearLayout>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNavPaiements"
+                        style="@style/KacmDashboardTile"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/btn_nav_paiements"
+                        app:icon="@drawable/ic_payments" />
 
-            <!-- Bouton Déconnexion -->
-            <Button
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNavStats"
+                        style="@style/KacmDashboardTile"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:text="@string/btn_nav_stats"
+                        app:icon="@drawable/ic_stats" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogout"
+                style="@style/KacmOutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:backgroundTint="@color/error_red"
+                android:layout_marginBottom="16dp"
                 android:text="@string/btn_logout"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="24dp" />
+                android:textSize="15sp"
+                app:icon="@drawable/ic_logout"
+                app:iconGravity="textStart"
+                app:iconTint="@color/kacm_red" />
 
         </LinearLayout>
     </ScrollView>

@@ -5,7 +5,7 @@
   Description  : Menu d'options principal (Options Menu) de l'application
   Responsable(s) :
     - ANAS BABOUIH
-
+-->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item

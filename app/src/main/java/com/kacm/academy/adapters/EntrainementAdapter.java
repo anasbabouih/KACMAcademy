@@ -1,12 +1,9 @@
 /*
  * Projet       : KACM Academy - Kawkab de Marrakech
  * Fichier      : EntrainementAdapter.java
- * Description  : Adaptateur personnalisé pour afficher les entraînements et matchs
+ * Description  : Adaptateur personnalisé avec ViewHolder pour afficher les entraînements et matchs
  * Responsable(s) :
- *   - ANAS BABOUIH
- *   - WIAME AKOUBRI
  *   - ZAINEB NEFZAOUI
- *   - ISMAIL LAMRANI
  */
 package com.kacm.academy.adapters;
 
@@ -27,6 +24,20 @@ import java.util.List;
 
 public class EntrainementAdapter extends ArrayAdapter<Entrainement> {
 
+    private static class ViewHolder {
+        final TextView tvTitre;
+        final TextView tvUrgence;
+        final TextView tvDateTime;
+        final TextView tvCategorie;
+
+        ViewHolder(View view) {
+            tvTitre = view.findViewById(R.id.tvTitre);
+            tvUrgence = view.findViewById(R.id.tvUrgence);
+            tvDateTime = view.findViewById(R.id.tvDateTime);
+            tvCategorie = view.findViewById(R.id.tvEntCategorie);
+        }
+    }
+
     public EntrainementAdapter(@NonNull Context context, @NonNull List<Entrainement> entrainements) {
         super(context, 0, entrainements);
     }
@@ -34,22 +45,26 @@ public class EntrainementAdapter extends ArrayAdapter<Entrainement> {
     @NonNull
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+        ViewHolder holder;
         if (convertView == null) {
             convertView = LayoutInflater.from(getContext()).inflate(R.layout.item_entrainement, parent, false);
+            holder = new ViewHolder(convertView);
+            convertView.setTag(holder);
+        } else {
+            holder = (ViewHolder) convertView.getTag();
         }
 
         Entrainement ent = getItem(position);
-
-        TextView tvTitre = convertView.findViewById(R.id.tvTitre);
-        TextView tvUrgence = convertView.findViewById(R.id.tvUrgence);
-        TextView tvDateTime = convertView.findViewById(R.id.tvDateTime);
-        TextView tvCategorie = convertView.findViewById(R.id.tvEntCategorie);
-
         if (ent != null) {
-            tvTitre.setText(ent.getTitre());
-            tvUrgence.setText(ent.isUrgent() ? "[URGENT]" : "");
-            tvDateTime.setText(ent.getDate() + " à " + ent.getHeure());
-            tvCategorie.setText(ent.getCategorie());
+            holder.tvTitre.setText(ent.getTitre());
+            holder.tvUrgence.setText(ent.isUrgent() ? getContext().getString(R.string.badge_urgent) : "");
+            holder.tvUrgence.setVisibility(ent.isUrgent() ? View.VISIBLE : View.GONE);
+            holder.tvDateTime.setText(getContext().getString(
+                    R.string.entrainement_datetime_format,
+                    ent.getDate(),
+                    ent.getHeure()
+            ));
+            holder.tvCategorie.setText(ent.getCategorie());
         }
 
         return convertView;

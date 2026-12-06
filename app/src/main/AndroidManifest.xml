@@ -13,6 +13,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:name=".KacmApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -66,6 +67,10 @@
         <!-- Planning des entraînements et matchs -->
         <activity
             android:name=".EntrainementsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MatchSquadActivity"
             android:exported="false" />
 
         <!-- Suivi des présences et médical -->

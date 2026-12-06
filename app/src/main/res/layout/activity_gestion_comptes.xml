@@ -2,9 +2,7 @@
 <!--
   Projet       : KACM Academy - Kawkab de Marrakech
   Fichier      : activity_gestion_comptes.xml
-  Description  : Écran d'administration et de gestion des comptes utilisateurs
-  Responsable(s) :
-    - WIAME AKOUBRI
+  Description  : Écran moderne d'administration et de gestion des comptes utilisateurs
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -13,17 +11,23 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/bg_light"
     tools:context=".GestionComptesActivity">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="wrap_content"
         android:background="@color/kacm_red"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-        app:titleTextColor="@color/white"
-        app:subtitleTextColor="@color/kacm_gold" />
+        app:elevation="4dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            app:subtitleTextColor="@color/kacm_gold"
+            app:titleTextColor="@color/white" />
+    </com.google.android.material.appbar.AppBarLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -31,24 +35,25 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCreerCompte"
+            style="@style/KacmPrimaryButton"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:backgroundTint="@color/kacm_red"
+            android:layout_height="50dp"
+            android:layout_marginBottom="14dp"
             android:text="@string/btn_creer_compte"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            android:layout_marginBottom="12dp" />
+            app:icon="@drawable/ic_add"
+            app:iconGravity="textStart"
+            app:iconTint="@color/white" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Liste des Comptes Actifs"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:layout_marginBottom="10dp"
+            android:text="@string/label_liste_comptes"
             android:textColor="@color/text_secondary"
-            android:layout_marginBottom="8dp" />
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -58,8 +63,10 @@
                 android:id="@+id/listViewComptes"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:clipToPadding="false"
                 android:divider="@android:color/transparent"
-                android:dividerHeight="4dp" />
+                android:dividerHeight="10dp"
+                android:paddingBottom="8dp" />
 
             <TextView
                 android:id="@+id/tvEmptyComptes"

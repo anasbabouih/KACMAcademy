@@ -3,9 +3,7 @@
  * Fichier      : GestionComptesActivity.java
  * Description  : Activité d'administration permettant de lister et supprimer les comptes utilisateurs (Admin uniquement)
  * Responsable(s) :
-
- *   - WIAME AKOUBRI
-
+ *   - ANAS BABOUIH
  */
 package com.kacm.academy;
 
@@ -21,6 +19,8 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.kacm.academy.adapters.UserAdapter;
 import com.kacm.academy.data.UserRepository;
+import com.kacm.academy.models.Permission;
+import com.kacm.academy.models.Constants;
 import com.kacm.academy.models.User;
 import com.kacm.academy.utils.SessionManager;
 
@@ -38,10 +38,7 @@ public class GestionComptesActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gestion_comptes);
 
-        // Access Control (Admin only)
-        if (!SessionManager.getInstance().isAdmin()) {
-            Toast.makeText(this, R.string.error_admin_only, Toast.LENGTH_SHORT).show();
-            finish();
+        if (!requirePermission(Permission.MANAGE_ACCOUNTS)) {
             return;
         }
 
@@ -60,12 +57,18 @@ public class GestionComptesActivity extends BaseActivity {
             startActivity(intent);
         });
 
+        listViewComptes.setOnItemClickListener((parent, view, position, id) -> {
+            Intent intent = new Intent(GestionComptesActivity.this, AjoutCompteActivity.class);
+            intent.putExtra(Constants.EXTRA_EDIT_USERNAME, userList.get(position).getUsername());
+            startActivity(intent);
+        });
+
         listViewComptes.setOnItemLongClickListener((parent, view, position, id) -> {
             User user = userList.get(position);
             new AlertDialog.Builder(this)
                     .setTitle(R.string.dialog_title_confirm)
-                    .setMessage("Voulez-vous vraiment supprimer le compte \"" + user.getUsername() + "\" ?")
-                    .setPositiveButton("Supprimer", (dialog, which) -> {
+                    .setMessage(getString(R.string.dialog_msg_delete_compte, user.getUsername()))
+                    .setPositiveButton(R.string.btn_delete, (dialog, which) -> {
                         boolean success = UserRepository.getInstance().removeUser(user.getUsername());
                         if (success) {
                             loadUsers();
@@ -96,11 +99,7 @@ public class GestionComptesActivity extends BaseActivity {
             adapter.notifyDataSetChanged();
         }
         if (tvEmptyComptes != null) {
-            if (userList.isEmpty()) {
-                tvEmptyComptes.setVisibility(View.VISIBLE);
-            } else {
-                tvEmptyComptes.setVisibility(View.GONE);
-            }
+            tvEmptyComptes.setVisibility(userList.isEmpty() ? View.VISIBLE : View.GONE);
         }
     }
 }

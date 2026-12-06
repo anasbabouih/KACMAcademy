@@ -2,10 +2,7 @@
 <!--
   Projet       : KACM Academy - Kawkab de Marrakech
   Fichier      : activity_detail.xml
-  Description  : Interface détaillée des statistiques et performances (Utilisation de FrameLayout et TableLayout)
-  Responsable(s) :
-    - ANAS BABOUIH
-
+  Description  : Interface moderne Material 3 des statistiques globales (FrameLayout + TableLayout)
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -14,60 +11,66 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/bg_light"
     tools:context=".DetailActivity">
 
-    <!-- Toolbar -->
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbarDetail"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="wrap_content"
         android:background="@color/kacm_red"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-        app:titleTextColor="@color/white"
-        app:subtitleTextColor="@color/kacm_gold" />
+        app:elevation="4dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            app:subtitleTextColor="@color/kacm_gold"
+            app:titleTextColor="@color/white" />
+    </com.google.android.material.appbar.AppBarLayout>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:padding="16dp">
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <!-- FrameLayout pour superposer le badge du club et l'en-tête -->
+            <!-- FrameLayout Hero Header -->
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="160dp"
-                android:background="@drawable/custom_card_background"
-                android:padding="16dp"
-                android:layout_marginBottom="16dp">
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_hero_card"
+                android:elevation="4dp"
+                android:padding="20dp">
 
                 <ImageView
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
+                    android:layout_width="68dp"
+                    android:layout_height="68dp"
                     android:layout_gravity="center_vertical|start"
-                    android:src="@drawable/ic_kacm_logo"
-                    android:contentDescription="@string/app_name" />
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/ic_kacm_logo" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:orientation="vertical"
-                    android:paddingStart="90dp"
+                    android:paddingStart="84dp"
                     android:paddingEnd="0dp">
 
                     <TextView
                         android:id="@+id/tvDetailTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Statistiques Officielles"
-                        android:textColor="@color/kacm_red_dark"
-                        android:textSize="18sp"
+                        android:text="@string/header_stats_official"
+                        android:textColor="@color/white"
+                        android:textSize="19sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -75,96 +78,128 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Saison 2026-2027 • Botola Pro"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="13sp" />
+                        android:text="@string/subtitle_stats_season"
+                        android:textColor="@color/kacm_gold"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
             </FrameLayout>
 
-            <!-- TableLayout pour afficher le tableau des statistiques et performances -->
-            <LinearLayout
+            <!-- TableLayout Stats Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/KacmCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/custom_card_background"
-                android:padding="16dp"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="18dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Tableau Récapitulatif (TableLayout)"
-                    android:textColor="@color/kacm_red"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="12dp" />
-
-                <TableLayout
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:stretchColumns="0,1">
+                    android:orientation="vertical"
+                    android:padding="18dp">
 
-                    <TableRow android:paddingBottom="8dp">
-                        <TextView
-                            android:text="Indicateur / Statistique"
-                            android:textStyle="bold"
-                            android:textColor="@color/text_primary"
-                            android:textSize="14sp" />
-                        <TextView
-                            android:text="Valeur"
-                            android:textStyle="bold"
-                            android:textColor="@color/kacm_red_dark"
-                            android:gravity="end"
-                            android:textSize="14sp" />
-                    </TableRow>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="@string/header_stats_table"
+                        android:textColor="@color/kacm_red"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
 
-                    <View
-                        android:layout_height="1dp"
-                        android:background="@color/kacm_red_light"
-                        android:layout_marginBottom="8dp" />
+                    <TableLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:stretchColumns="0,1">
 
-                    <TableRow android:paddingBottom="6dp">
-                        <TextView android:text="Effectif Total" android:textColor="@color/text_secondary" />
-                        <TextView android:id="@+id/tvValTotalJoueurs" android:text="20" android:textStyle="bold" android:gravity="end" android:textColor="@color/text_primary" />
-                    </TableRow>
+                        <TableRow android:paddingBottom="10dp">
+                            <TextView
+                                android:text="@string/col_stat_indicator"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:gravity="end"
+                                android:text="@string/col_stat_value"
+                                android:textColor="@color/kacm_red"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </TableRow>
 
-                    <TableRow android:paddingBottom="6dp">
-                        <TextView android:text="Matchs / Séances" android:textColor="@color/text_secondary" />
-                        <TextView android:id="@+id/tvValTotalMatchs" android:text="4" android:textStyle="bold" android:gravity="end" android:textColor="@color/kacm_red" />
-                    </TableRow>
+                        <View
+                            android:layout_height="1.5dp"
+                            android:background="@color/kacm_red_light" />
 
-                    <TableRow android:paddingBottom="6dp">
-                        <TextView android:text="Victoires" android:textColor="@color/text_secondary" />
-                        <TextView android:text="14" android:textStyle="bold" android:gravity="end" android:textColor="@color/success_green" />
-                    </TableRow>
+                        <TableRow android:paddingVertical="9dp">
+                            <TextView android:text="@string/stat_total_joueurs" android:textColor="@color/text_secondary" />
+                            <TextView android:id="@+id/tvValTotalJoueurs" android:gravity="end" android:textColor="@color/text_primary" android:textStyle="bold" tools:text="19" />
+                        </TableRow>
+                        <View android:layout_height="1dp" android:background="@color/divider_subtle" />
 
-                    <TableRow android:paddingBottom="6dp">
-                        <TextView android:text="Matchs Nuls" android:textColor="@color/text_secondary" />
-                        <TextView android:text="5" android:textStyle="bold" android:gravity="end" android:textColor="@color/text_primary" />
-                    </TableRow>
+                        <TableRow android:paddingVertical="9dp">
+                            <TextView android:text="@string/stat_equipe_a" android:textColor="@color/text_secondary" />
+                            <TextView android:id="@+id/tvValEquipeA" android:gravity="end" android:textColor="@color/text_primary" android:textStyle="bold" tools:text="8" />
+                        </TableRow>
+                        <View android:layout_height="1dp" android:background="@color/divider_subtle" />
 
-                    <TableRow android:paddingBottom="6dp">
-                        <TextView android:text="Défaites" android:textColor="@color/text_secondary" />
-                        <TextView android:text="3" android:textStyle="bold" android:gravity="end" android:textColor="@color/error_red" />
-                    </TableRow>
+                        <TableRow android:paddingVertical="9dp">
+                            <TextView android:text="@string/stat_juniors" android:textColor="@color/text_secondary" />
+                            <TextView android:id="@+id/tvValJuniors" android:gravity="end" android:textColor="@color/text_primary" android:textStyle="bold" tools:text="6" />
+                        </TableRow>
+                        <View android:layout_height="1dp" android:background="@color/divider_subtle" />
 
-                    <TableRow android:paddingBottom="6dp">
-                        <TextView android:text="Classement Actuel" android:textColor="@color/text_secondary" />
-                        <TextView android:text="1er (Leader)" android:textStyle="bold" android:gravity="end" android:textColor="@color/kacm_gold" />
-                    </TableRow>
-                </TableLayout>
-            </LinearLayout>
+                        <TableRow android:paddingVertical="9dp">
+                            <TextView android:text="@string/stat_cadets" android:textColor="@color/text_secondary" />
+                            <TextView android:id="@+id/tvValCadets" android:gravity="end" android:textColor="@color/text_primary" android:textStyle="bold" tools:text="5" />
+                        </TableRow>
+                        <View android:layout_height="1dp" android:background="@color/divider_subtle" />
 
-            <!-- Bouton Retour -->
-            <Button
+                        <TableRow android:paddingVertical="9dp">
+                            <TextView android:text="@string/stat_joueurs_aptes" android:textColor="@color/text_secondary" />
+                            <TextView android:id="@+id/tvValAptes" android:gravity="end" android:textColor="@color/success_green" android:textStyle="bold" tools:text="17 / 2" />
+                        </TableRow>
+                        <View android:layout_height="1dp" android:background="@color/divider_subtle" />
+
+                        <TableRow android:paddingVertical="9dp">
+                            <TextView android:text="@string/stat_total_buts" android:textColor="@color/text_secondary" />
+                            <TextView android:id="@+id/tvValTotalButs" android:gravity="end" android:textColor="@color/kacm_red" android:textStyle="bold" tools:text="67" />
+                        </TableRow>
+                        <View android:layout_height="1dp" android:background="@color/divider_subtle" />
+
+                        <TableRow android:paddingVertical="9dp">
+                            <TextView android:text="@string/stat_total_entrainements" android:textColor="@color/text_secondary" />
+                            <TextView android:id="@+id/tvValTotalMatchs" android:gravity="end" android:textColor="@color/kacm_red" android:textStyle="bold" tools:text="4 (2 urgents)" />
+                        </TableRow>
+                        <View android:layout_height="1dp" android:background="@color/divider_subtle" />
+
+                        <TableRow
+                            android:id="@+id/rowCotisationsEncaissees"
+                            android:paddingVertical="9dp">
+                            <TextView android:text="@string/stat_cotisations_encaissees" android:textColor="@color/text_secondary" />
+                            <TextView android:id="@+id/tvValCotisationsEncaissees" android:gravity="end" android:textColor="@color/success_green" android:textStyle="bold" tools:text="2150 MAD" />
+                        </TableRow>
+                        <View
+                            android:id="@+id/dividerCotisations"
+                            android:layout_height="1dp"
+                            android:background="@color/divider_subtle" />
+
+                        <TableRow
+                            android:id="@+id/rowCotisationsAttente"
+                            android:paddingVertical="9dp">
+                            <TextView android:text="@string/stat_cotisations_attente" android:textColor="@color/text_secondary" />
+                            <TextView android:id="@+id/tvValCotisationsAttente" android:gravity="end" android:textColor="@color/error_red" android:textStyle="bold" tools:text="1150 MAD" />
+                        </TableRow>
+                    </TableLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnBack"
+                style="@style/KacmPrimaryButton"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:backgroundTint="@color/kacm_red"
-                android:text="Retour au Tableau de Bord"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:text="@string/btn_back_dashboard"
+                android:textSize="15sp" />
 
         </LinearLayout>
     </ScrollView>

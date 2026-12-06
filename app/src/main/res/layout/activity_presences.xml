@@ -2,10 +2,7 @@
 <!--
   Projet       : KACM Academy - Kawkab de Marrakech
   Fichier      : activity_presences.xml
-  Description  : Écran dynamique de suivi des présences et médical (Loi 09-08)
-  Responsable(s) :
-
-    - ISMAIL LAMRANI
+  Description  : Écran moderne de suivi des présences et médical (Loi 09-08)
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -14,91 +11,101 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/bg_light"
     tools:context=".PresencesActivity">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="wrap_content"
         android:background="@color/kacm_red"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-        app:titleTextColor="@color/white"
-        app:subtitleTextColor="@color/kacm_gold" />
+        app:elevation="4dp">
 
-    <ScrollView
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            app:subtitleTextColor="@color/kacm_gold"
+            app:titleTextColor="@color/white" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true"
+        android:orientation="vertical"
         android:padding="16dp">
 
-        <LinearLayout
+        <!-- Privacy Message (Law 09-08) -->
+        <TextView
+            android:id="@+id/tvPrivacyNotice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_pill_red"
+            android:lineSpacingExtra="3dp"
+            android:padding="18dp"
+            android:text="@string/medical_restricted_msg"
+            android:textColor="@color/error_red"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
 
-            <!-- Privacy Message (Law 09-08) -->
+        <!-- Dynamic Presence Card -->
+        <LinearLayout
+            android:id="@+id/cardPresences"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/custom_card_background"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
             <TextView
-                android:id="@+id/tvPrivacyNotice"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/medical_restricted_msg"
-                android:textColor="@color/error_red"
+                android:layout_marginBottom="4dp"
+                android:text="@string/header_presences_card"
+                android:textColor="@color/kacm_red_dark"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/hint_presences_long_press"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvPresentCounter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_pill_green"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
+                android:textColor="@color/success_green"
                 android:textSize="13sp"
-                android:textStyle="italic"
-                android:background="@drawable/custom_card_background"
-                android:padding="12dp"
-                android:layout_marginBottom="16dp"
-                android:visibility="gone" />
+                android:textStyle="bold"
+                tools:text="Présents : 17 / 19" />
 
-            <!-- Dynamic Presence Card -->
-            <LinearLayout
-                android:id="@+id/cardPresences"
+            <ListView
+                android:id="@+id/listViewPresences"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/custom_card_background"
-                android:padding="16dp"
-                android:layout_marginBottom="16dp"
-                android:elevation="3dp">
+                android:layout_height="0dp"
+                android:layout_marginBottom="12dp"
+                android:layout_weight="1"
+                android:divider="@color/divider_subtle"
+                android:dividerHeight="1dp" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Feuille de Présence &amp; Soins du Jour"
-                    android:textColor="@color/kacm_red_dark"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <TextView
-                    android:id="@+id/tvPresentCounter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Présents : 0 / 0"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/success_green"
-                    android:layout_marginBottom="10dp" />
-
-                <ListView
-                    android:id="@+id/listViewPresences"
-                    android:layout_width="match_parent"
-                    android:layout_height="220dp"
-                    android:divider="@color/kacm_red_light"
-                    android:dividerHeight="1dp"
-                    android:layout_marginBottom="12dp" />
-
-                <Button
-                    android:id="@+id/btnValidate"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:backgroundTint="@color/kacm_red"
-                    android:text="@string/btn_validate_presences"
-                    android:textColor="@color/white"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnValidate"
+                style="@style/KacmPrimaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="@string/btn_validate_presences" />
         </LinearLayout>
-    </ScrollView>
+
+    </LinearLayout>
 </LinearLayout>

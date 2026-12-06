@@ -3,10 +3,7 @@
  * Fichier      : Entrainement.java
  * Description  : Modèle représentant une séance d'entraînement ou un match
  * Responsable(s) :
- *   - ANAS BABOUIH
- *   - WIAME AKOUBRI
  *   - ZAINEB NEFZAOUI
- *   - ISMAIL LAMRANI
  */
 package com.kacm.academy.models;
 
