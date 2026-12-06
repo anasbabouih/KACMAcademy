@@ -1,30 +1,10 @@
 <!--
   Projet       : KACM Academy - Kawkab de Marrakech
   Fichier      : ic_kacm_logo.xml
-  Description  : Vecteur drawable du logo officiel du KACM (Cercle rouge, liseré or et étoile centrale)
+  Description  : Drawable affichant le blason officiel fourni pour le KACM
   Responsable(s) :
     - ANAS BABOUIH
-    - WIAME AKOUBRI
-    - ZAINEB NEFZAOUI
-    - ISMAIL LAMRANI
 -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="120dp"
-    android:height="120dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-  <!-- Cercle rouge principal -->
-  <path
-      android:fillColor="@color/kacm_red"
-      android:pathData="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2z"/>
-  <!-- Liseré intérieur doré -->
-  <path
-      android:strokeColor="@color/kacm_gold"
-      android:strokeWidth="1.2"
-      android:fillColor="@android:color/transparent"
-      android:pathData="M12,3.5c4.69,0 8.5,3.81 8.5,8.5s-3.81,8.5 -8.5,8.5 -8.5,-3.81 -8.5,-8.5 3.81,-8.5 8.5,-8.5z"/>
-  <!-- Étoile / Emblème central doré -->
-  <path
-      android:fillColor="@color/kacm_gold"
-      android:pathData="M12,7l1.5,3.5h3.5l-2.8,2.1 1.1,3.4 -3.3,-2.3 -3.3,2.3 1.1,-3.4 -2.8,-2.1h3.5z"/>
-</vector>
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/kacm_club_logo"
+    android:gravity="center" />
